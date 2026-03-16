@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moving Sale — Corona Heights, SF</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #f7f3ed;
+            --teak: #c17f3c;
+            --teak-light: #e8c99a;
+            --dark: #2a2118;
+            --mid: #6b5a48;
+            --light: #b8a99a;
+            --card-bg: #ffffff;
+            --border: #e8e0d8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--cream);
+            color: var(--dark);
+        }
+
+        /* ── HEADER ── */
+        .header {
+            background-color: var(--dark);
+            color: var(--cream);
+            padding: 3.5rem 2rem 3rem;
+            text-align: center;
+        }
+
+        .header-eyebrow {
+            font-size: 0.7rem;
+            font-weight: 400;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--teak-light);
+            margin-bottom: 1rem;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 6vw, 3.8rem);
+            font-weight: 600;
+            line-height: 1.08;
+            margin-bottom: 1.25rem;
+        }
+
+        .header h1 em {
+            font-style: italic;
+            color: var(--teak-light);
+        }
+
+        .header-story {
+            font-size: 0.95rem;
+            font-weight: 300;
+            line-height: 1.75;
+            max-width: 520px;
+            margin: 0 auto 2rem;
+            color: #b0a090;
+        }
+
+        .header-pills {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--dark);
+            background: var(--teak-light);
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+        }
+
+        /* ── MAIN ── */
+        .main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 2.5rem 1.25rem 3rem;
+        }
+
+        .section-label {
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--light);
+            margin-bottom: 1.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        /* ── CARD ── */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            transition: box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 6px 28px rgba(42,33,24,0.1);
+        }
+
+        .card-image {
+            position: relative;
+            overflow: hidden;
+            background: #ede8e1;
+            min-height: 220px;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.04);
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.28rem 0.65rem;
+            border-radius: 2px;
+        }
+
+        .badge-available { background: var(--dark); color: var(--cream); }
+        .badge-sold { background: var(--light); color: white; }
+
+        .card-body {
+            padding: 1.6rem 1.75rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 0.45rem;
+        }
+
+        .card-price {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--teak);
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .card-price .retail {
+            font-size: 0.78rem;
+            color: var(--light);
+            font-weight: 300;
+            margin-left: 0.4rem;
+            text-decoration: line-through;
+        }
+
+        /* description with collapse */
+        .card-desc {
+            font-size: 0.875rem;
+            line-height: 1.72;
+            color: var(--mid);
+            font-weight: 300;
+            flex: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-desc.collapsed {
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: var(--teak);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 0 0 1rem 0;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-align: left;
+        }
+
+        /* multi-item pricing */
+        .bundle-bar {
+            background: #f7f0e8;
+            border: 1px solid #edd9bb;
+            border-radius: 3px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0.9rem;
+            margin-bottom: 0.9rem;
+            font-size: 0.82rem;
+        }
+
+        .bundle-bar-label { font-weight: 500; color: var(--dark); }
+        .bundle-bar-price { font-weight: 600; color: var(--teak); font-size: 1rem; }
+
+        .sub-items { margin-bottom: 1.1rem; }
+
+        .sub-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 0.55rem 0;
+            border-bottom: 1px solid var(--border);
+            gap: 1rem;
+        }
+
+        .sub-item:last-child { border-bottom: none; }
+
+        .sub-item-left { flex: 1; min-width: 0; }
+        .sub-item-name { font-size: 0.85rem; font-weight: 400; color: var(--dark); }
+        .sub-item-note { font-size: 0.73rem; color: var(--light); margin-top: 0.1rem; }
+        .sub-item-price { font-size: 0.85rem; font-weight: 500; color: var(--teak); white-space: nowrap; }
+
+        /* links */
+        .card-links {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 0.25rem;
+        }
+
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.73rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.5rem 1.1rem;
+            border-radius: 2px;
+            text-decoration: none;
+            transition: all 0.18s ease;
+        }
+
+        .link-primary { background: var(--dark); color: var(--cream); }
+        .link-primary:hover { background: var(--teak); }
+
+        .link-secondary {
+            background: transparent;
+            color: var(--mid);
+            border: 1px solid var(--border);
+        }
+
+        .link-secondary:hover { border-color: var(--teak); color: var(--teak); }
+
+        /* ── FOOTER ── */
+        .footer {
+            background: var(--dark);
+            color: var(--cream);
+            text-align: center;
+            padding: 2.5rem 2rem;
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--teak-light);
+            margin-bottom: 0.75rem;
+        }
+
+        .footer p {
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: #8a7a6a;
+            line-height: 1.8;
+        }
+
+        .footer strong { color: var(--teak-light); font-weight: 500; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 620px) {
+            .card { grid-template-columns: 1fr; }
+            .card-image { height: 210px; min-height: unset; }
+            .card-body { padding: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <p class="header-eyebrow">Corona Heights · San Francisco</p>
+    <h1>Moving Sale<br><em>Copenhagen calls.</em></h1>
+    <p class="header-story">My husband and I are relocating to Copenhagen and need to find good homes for things we love. Everything is from a clean, non-smoking home and priced to move quickly.</p>
+    <div class="header-pills">
+        <span class="pill">📍 Pickup: Corona Heights</span>
+        <span class="pill">💵 Cash or Venmo</span>
+        <span class="pill">🔄 More items being added</span>
+    </div>
+</header>
+
+<main class="main">
+    <p class="section-label">Available Items</p>
+    <div class="items">
+
+        <!-- Wolfgang Tillmans -->
+        <div class="card">
+            <div class="card-image">
+                <img src="https://images.craigslist.org/00303_hetP1pmqIAT_0lM0t2_1200x900.jpg" alt="Wolfgang Tillmans Icestorm Print" loading="lazy">
+                <span class="badge badge-available">Available</span>
+            </div>
+            <div class="card-body">
+                <h2 class="card-title">Huge Museum-Framed Wolfgang Tillmans Print (46" × 57")</h2>
+                <div class="card-price">$220</div>
+                <div class="card-desc collapsed" id="desc-0">
+                    Moving abroad and have to part with this massive, beautifully framed 2003 Wolfgang Tillmans exhibition poster from the Louisiana Museum of Modern Art (Denmark), featuring his iconic work Icestorm (2001). Tillmans is one of the most important photographers working today, and this is a genuine museum exhibition poster — not a reproduction or commercial print. Image dimensions are 46¼" × 57¾" — approximately 4' × 5', so plan accordingly for wall space and transport. The real value here is the uncompromising, custom frame job. I bypassed the $1,200 frame shop quotes and sourced premium materials myself. The setup (cost over $600): Matte black Nielsen 95 metal framing · Archival mounting board backing · 1/8" Acrylite OP-3 UV-resistant sheeting — the gold standard for preventing fading. Pristine condition. Selling as a complete set.
+                </div>
+                <button class="toggle-btn" onclick="toggleDesc('desc-0', this)">Read more ↓</button>
+                <div class="card-links">
+                    <a href="https://nextdoor.com/for_sale_and_free/e696e22c-9587-46bd-bab9-2312444d27ff/" class="link-btn link-primary" target="_blank">Nextdoor</a>
+                    <a href="https://sfbay.craigslist.org/sfc/art/d/san-francisco-huge-museum-framed/7917546773.html" class="link-btn link-secondary" target="_blank">Craigslist</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dell Monitors -->
+        <div class="card">
+            <div class="card-image">
+                <img src="https://images.craigslist.org/00A0A_EeHGL9l4Vl_0kE0fu_1200x900.jpg" alt="Dell Monitors" loading="lazy">
+                <span class="badge badge-available">Available</span>
+            </div>
+            <div class="card-body">
+                <h2 class="card-title">4 Dell Monitors — Buy One, a Few, or All</h2>
+                <div class="bundle-bar">
+                    <span class="bundle-bar-label">🖥️ Take all four</span>
+                    <span class="bundle-bar-price">$250</span>
+                </div>
+                <div class="sub-items">
+                    <div class="sub-item">
+                        <div class="sub-item-left">
+                            <div class="sub-item-name">Dell P2222H</div>
+                            <div class="sub-item-note">22" Full HD 1080p — 2 available</div>
+                        </div>
+                        <span class="sub-item-price">$100 ea / $180 pair</span>
+                    </div>
+                    <div class="sub-item">
+                        <div class="sub-item-left">
+                            <div class="sub-item-name">Dell UltraSharp U2414H</div>
+                            <div class="sub-item-note">24" Full HD · ultra-thin bezel</div>
+                        </div>
+                        <span class="sub-item-price">$70</span>
+                    </div>
+                    <div class="sub-item">
+                        <div class="sub-item-left">
+                            <div class="sub-item-name">Dell UltraSharp U2412M</div>
+                            <div class="sub-item-note">24" · rare 16:10 · 1920×1200</div>
+                        </div>
+                        <span class="sub-item-price">$50</span>
+                    </div>
+                </div>
+                <p style="font-size:0.8rem;color:var(--light);font-weight:300;margin-bottom:1rem;">All monitors from a clean home office. No dead pixels. Cables included.</p>
+                <div class="card-links">
+                    <a href="https://nextdoor.com/for_sale_and_free/9c21f1d7-3e98-41a5-b702-87d13bfd0ed3/" class="link-btn link-primary" target="_blank">Nextdoor</a>
+                    <a href="https://sfbay.craigslist.org/sfc/ele/d/san-francisco-moving-sale-excellent/7918917112.html" class="link-btn link-secondary" target="_blank">Craigslist</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <p class="footer-title">More items coming soon.</p>
+    <p>All pickups in <strong>Corona Heights, San Francisco</strong>.<br>
+    Cash or Venmo only. Message via the listing links above with any questions.</p>
+</footer>
+
+<script>
+    function toggleDesc(id, btn) {
+        const el = document.getElementById(id);
+        const collapsed = el.classList.toggle('collapsed');
+        btn.textContent = collapsed ? 'Read more ↓' : 'Show less ↑';
+    }
+</script>
+
+</body>
+</html>
